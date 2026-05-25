@@ -5,7 +5,7 @@ using System;
 
 namespace GameDamageDemo;
 
-public class GameCallbacks : GameDamageSystem.IGameDamageSystemApi
+public class GameCallbacks : IGameDamageSystemApi
 {
     public int PlayerHealth { get; set; } = 100;
     public int PlayerStamina { get; set; } = 100;

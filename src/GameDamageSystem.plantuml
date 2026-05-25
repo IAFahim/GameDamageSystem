@@ -1,6 +1,6 @@
 @startuml GameDamageSystem
 ' Game Character Damage System State Machine
-' Generated with StateSmith PlantUML
+' Generated with StateSmith PlantUML + embedded C# config
 
 scale 800 width
 
@@ -66,4 +66,24 @@ state Dead {
 Alive --> Dead : DEATH
 Dead --> Alive : REVIVE
 
+/'! $CONFIG : toml
+[SmRunnerSettings]
+transpilerId = "CSharp"
+
+[RenderConfig]
+DefaultFuncExpTemplate = "_api.{AutoNameCopy()}"
+
+[RenderConfig.CSharp]
+Usings = """
+using System;
+"""
+ClassCode = """
+    private readonly IGameDamageSystemApi _api;
+
+    public GameDamageSystem(IGameDamageSystemApi api)
+    {
+        _api = api ?? throw new ArgumentNullException(nameof(api));
+    }
+"""
+'/
 @enduml
