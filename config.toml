@@ -1,0 +1,28 @@
+# StateSmith settings for game damage system
+[SmRunnerSettings]
+output_lang = "C99"
+diagramNamingStrategy = "KeepInputFileName"
+no_sim_gen = true
+
+[SmRunnerSettings.specVars]
+health = "self->vars.health"
+hitstun_countdown = "self->vars.hitstun_countdown"
+dodge_chance = "self->vars.dodge_chance"
+dodge_duration = "self->vars.dodge_duration"
+dodge_timer = "self->vars.dodge_timer"
+windup_duration = "self->vars.windup_duration"
+windup_timer = "self->vars.windup_timer"
+strike_duration = "self->vars.strike_duration"
+strike_timer = "self->vars.strike_timer"
+heal_amount = "self->vars.heal_amount"
+heal_progress = "self->vars.heal_progress"
+stun_duration = "self->vars.stun_duration"
+stun_timer = "self->vars.stun_timer"
+block_timer = "self->vars.block_timer"
+blocked_timer = "self->vars.blocked_timer"
+respawn_duration = "self->vars.respawn_duration"
+respawn_timer = "self->vars.respawn_timer"
+death_animation = "self->vars.death_animation"
+
+[ToolSettings]
+no_ask = true

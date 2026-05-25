@@ -1,0 +1,17 @@
+[project]
+name = "GameDamageSystem"
+version = "1.0.0"
+
+# Glob patterns to include
+include = [
+    "src/**/*.plantuml",
+    "src/**/*.puml",
+    "src/**/*.pu",
+]
+
+[sm_runner_settings]
+output_lang = "C99"
+no_sim_gen = true
+
+[tool_settings]
+no_ask = true

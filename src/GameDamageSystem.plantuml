@@ -1,0 +1,69 @@
+@startuml GameDamageSystem
+' Game Character Damage System State Machine
+' Generated with StateSmith PlantUML
+
+scale 800 width
+
+[*] --> Alive
+
+state Alive {
+  [*] --> Normal
+
+  Normal: enter / on_enter_normal();
+  Normal: exit / on_exit_normal();
+  Normal --> HitStun : DAMAGE
+  Normal --> BlockStance : BLOCK
+  Normal --> Dodging : DODGE
+  Normal --> Attacking : ATTACK
+  Normal --> Invulnerable : USE_ITEM
+  Normal --> Stunned : STUN
+
+  HitStun: enter / on_enter_hitstun();
+  HitStun: exit / on_exit_hitstun();
+  HitStun: do / decrement_hitstun_timer();
+  HitStun --> Normal : RECOVER
+
+  BlockStance: enter / on_enter_block();
+  BlockStance: exit / on_exit_block();
+  BlockStance: do / update_block_timer();
+  BlockStance --> Normal : UNBLOCK
+
+  Dodging: enter / on_enter_dodge();
+  Dodging: exit / on_exit_dodge();
+  Dodging: do / update_dodge_timer();
+  Dodging --> Normal : DODGE_COMPLETE
+
+  Attacking: enter / on_enter_attack();
+  Attacking: exit / on_exit_attack();
+  Attacking: do / update_attack_timer();
+  Attacking --> Normal : ATTACK_DONE
+  Attacking --> Normal : HIT_CONFIRMED
+
+  Invulnerable: enter / on_enter_invulnerable();
+  Invulnerable: exit / on_exit_invulnerable();
+  Invulnerable: do / update_heal_timer();
+  Invulnerable --> Normal : HEAL_COMPLETE
+
+  Stunned: enter / on_enter_stunned();
+  Stunned: exit / on_exit_stunned();
+  Stunned: do / update_stun_timer();
+  Stunned --> Normal : STUN_END
+}
+
+state Dead {
+  [*] --> Dying
+  Dying: enter / start_death_animation();
+  Dying --> DeadIdle : ANIMATION_COMPLETE
+
+  DeadIdle: enter / on_dead_idle();
+  DeadIdle --> Respawning : RESPAWN
+
+  Respawning: enter / start_respawn_timer();
+  Respawning: do / update_respawn_timer();
+  Respawning --> Alive : RESPAWN_COMPLETE
+}
+
+Alive --> Dead : DEATH
+Dead --> Alive : REVIVE
+
+@enduml
